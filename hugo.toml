@@ -1,0 +1,58 @@
+# Hugo configuration for attilas-langos.de. Everything under [params] is read by the theme (Syna).
+baseURL = 'https://attilas-langos.de/'
+title = "Attila's Lángos"
+theme = 'syna'
+
+# Language of the site: sets <html lang>, and Syna's built-in texts (404 page, slideshow buttons) follow defaultContentLanguage.
+defaultContentLanguage = 'de'
+locale = 'de-DE'
+
+# No blog, so no RSS feed and no tag or category pages.
+disableKinds = ['rss', 'taxonomy', 'term']
+enableRobotsTXT = true
+
+[params]
+  # Used in the footer ("© Copyright 2026 von …") and as the author in the page metadata.
+  name = "Attila's Lángos"
+  # Preview image when someone shares a link. Has to be a full address.
+  image = 'https://attilas-langos.de/images/langos.jpg'
+
+[params.style]
+  background = 'white'
+
+# Colours taken from the logo.
+[params.colors]
+  primary = '#17573a'
+  danger = '#c8261d'
+
+[params.custom]
+  favicon_svg = 'favicon.svg'
+  favicon_png = 'favicon.png'
+
+# No icons in use, so the icon font and its CSS are left out. Set to false for social media icons.
+[params.fontawesome]
+  disabled = true
+
+# Top navigation
+[[menu.main]]
+  name = 'Startseite'
+  url = '/'
+  weight = 10
+[[menu.main]]
+  name = 'Über uns'
+  url = '/ueber-uns/'
+  weight = 20
+[[menu.main]]
+  name = 'Kontakt'
+  url = '/kontakt/'
+  weight = 30
+
+# Footer. The Impressum has to be reachable from every page.
+[[menu.copyright_footer]]
+  name = 'Impressum'
+  url = '/impressum/'
+  weight = 10
+[[menu.copyright_footer]]
+  name = 'Datenschutz'
+  url = '/datenschutz/'
+  weight = 20

@@ -1,0 +1,61 @@
+/* Own styles. Loaded after the theme's CSS, so rules here win. */
+
+/* Site name in the navigation, in the logo's red */
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  color: #c8261d !important;
+  font-weight: 700;
+}
+
+/* Logo in front of it. The theme shows either an image or text there, not both, so the image comes from CSS.
+   It is only the map (the favicon): the full logo repeats the name and would be unreadable at this size. */
+.navbar-brand::before {
+  content: "";
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: 0.5rem;
+  background: url("/favicon.svg") center / contain no-repeat;
+}
+
+/* Logo on the homepage: never wider than the screen */
+.hero-image {
+  width: min(26rem, 80vw);
+}
+
+/* Photo set in the front matter, as on Über uns: medium size, full width on phones */
+.content-image {
+  text-align: center;
+}
+.content-image img {
+  width: min(32rem, 100%);
+  border-radius: 0.5rem;
+}
+
+/* Photo inside a text: full width on phones, on the right with the text beside it on larger screens.
+   Without a caption: ![description](/images/file.jpg)
+   With a caption:    {{< figure src="/images/file.jpg" alt="description" caption="caption" >}}
+   flow-root makes the section grow with the photo when the text is shorter. */
+.content-body {
+  display: flow-root;
+}
+.content-body img {
+  width: 100%;
+  border-radius: 0.5rem;
+}
+.content-body figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  text-align: center;
+}
+.content-body figcaption p {
+  margin: 0;
+}
+@media (min-width: 768px) {
+  .content-body figure,
+  .content-body p > img {
+    float: right;
+    width: 40%;
+    margin: 0 0 1rem 2rem;
+  }
+}

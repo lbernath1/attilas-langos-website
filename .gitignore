@@ -1,0 +1,6 @@
+/public/
+/resources/_gen/
+.hugo_build.lock
+/result
+# written by `hugo server` for editors
+/assets/jsconfig.json
